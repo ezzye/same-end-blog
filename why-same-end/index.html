@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+  <meta name="referrer" content="no-referrer">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live sharing. Private mates. Your matchday with Same End.</title>
@@ -15,13 +16,14 @@
   <meta property="og:video:type" content="video/mp4">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="/assets/public-measure.css"><script defer src="/assets/public-measure.js"></script>
 </head>
 <body>
   <header class="site-header">
     <a class="wordmark" href="../" aria-label="Same End Journal home"><img src="../assets/brand.png" width="712" height="176" alt="Same End"></a>
     <nav class="site-nav" aria-label="Main navigation">
       <a class="home-label" href="../">Journal home</a>
-      <a class="visit" href="https://www.sameend.com/">Try Same End</a>
+      <a class="visit" data-site-event="open_app" href="https://www.sameend.com/">Try Same End</a>
     </nav>
   </header>
   <main class="article-shell">
@@ -78,8 +80,8 @@
       </div>
 
       <div class="actions">
-        <a class="button" href="https://www.sameend.com/">Try Same End</a>
-        <a class="button secondary" href="../assets/same-end-live-sharing-social.mp4" download>Download the short film</a>
+        <a class="button" data-site-event="open_app" href="https://www.sameend.com/">Try Same End</a>
+        <a class="button secondary" data-site-event="download_film" href="../assets/same-end-live-sharing-social.mp4" download>Download the short film</a>
       </div>
 
       <section class="share-tools" aria-labelledby="keep-title">
@@ -90,7 +92,7 @@
       </section>
     </article>
   </main>
-  <footer class="site-footer"><div class="footer-inner"><p>Unsigned Media Ltd is registered in England and Wales under company number 17046305. Registered office: 167-169 Great Portland Street, 5th Floor, London, England, W1W 5PF.<br>Use content you are allowed to capture and share.</p><p><a href="../">Same End Journal</a></p></div></footer>
+  <footer class="site-footer"><div class="footer-inner"><p>Unsigned Media Ltd is registered in England and Wales under company number 17046305. Registered office: 167-169 Great Portland Street, 5th Floor, London, England, W1W 5PF.<br>Use content you are allowed to capture and share.</p><p><a href="../">Same End Journal</a></p><p data-site-measure>If you agree, this website uses Google Analytics to measure page visits and selected actions. It uses first-party cookies for up to 180 days and no advertising features. You can change or withdraw your choice at any time using Analytics choices.</p><button type="button" data-site-privacy>Analytics choices</button></div></footer>
   <script src="../offline-tools.js"></script>
 </body>
 </html>

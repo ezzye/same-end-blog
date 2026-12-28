@@ -41,6 +41,13 @@
     if (video) video.setAttribute('poster', brandData);
     clone.querySelectorAll('a[href$="same-end-live-sharing.mp4"]').forEach((link) => link.setAttribute('href', 'https://blog.sameend.com/assets/same-end-live-sharing.mp4'));
 
+    // Exported articles must not carry live-site measurement or its controls.
+    clone.querySelectorAll('#site-measure-ui, [data-site-measure], [data-site-privacy], link[href="/assets/public-measure.css"], script[src="/assets/public-measure.js"]').forEach((node) => node.remove());
+    clone.querySelectorAll('script, iframe').forEach((node) => {
+      const source = `${node.getAttribute('src') || ''} ${node.getAttribute('srcdoc') || ''} ${node.textContent || ''}`;
+      if (/googletagmanager\.com|google-analytics\.com|google\.com|google\.co\.[a-z]+|window\.google|\bdataLayer\b|\bgtag\s*\(/i.test(source)) node.remove();
+    });
+    clone.querySelectorAll('[data-site-event]').forEach((node) => node.removeAttribute('data-site-event'));
     clone.querySelector('script[src$="offline-tools.js"]')?.remove();
     clone.querySelector('.share-tools')?.remove();
     clone.querySelectorAll('a[href^="../"]').forEach((link) => {
