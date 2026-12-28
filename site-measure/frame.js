@@ -98,7 +98,12 @@ window.addEventListener('message',e=>{
   }else if(op==='start'&&!running&&typeof path==='string'){
     const fields=pageFields(path,ref,campaign);
     if(fields){running=true;client.visit(fields)}
-  }else if(running&&op==='action'&&site.actions.includes(name))client.send(name);
+  }else if(running&&op==='action'&&site.actions.includes(name)){
+    client.send(name);
+    // Acknowledge local processing, without waiting for Google or receiving a destination.
+    const reply=e.ports?.[0];
+    if(reply){reply.postMessage('handled');reply.close()}
+  }
 });
 window.parent.postMessage('se-ready',parentOrigin);
 
